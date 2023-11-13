@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- google fonts -->
+    <link href="../assets/fonts/css2.css" rel="stylesheet">
+    <!-- Font-awesome -->
+    <link rel="stylesheet" href="../assets/font-awesome-4.7.0/css/font-awesome.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="../assets/styles/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS -->
+    <link href="../assets/styles/admin.css" rel="stylesheet">
+    <link href="../assets/styles/dashboard.css" rel="stylesheet">
+</head>
+<body>
+    <main id="container">
+        <div id="sidebar">
+            <h4><i class="fa fa-bus"></i> SBTBS</h4>
+            <div>
+                <img class="adminDp" src="../assets/img/userav-min.png" height="125px" alt="Admin Profile Pic">
+                <p>
+                    Tenn Whiterose
+                </p>
+                <p>System Administrator</p>
+            </div>
+            <ul id="options">
+                <li class="option active"> 
+                    <a href="./dashboard.html">
+                    <i class="fa fa-tachometer"></i> Dashboard
+                    </a>
+                </li>
+                
+               
+                <li class="option">
+                    <a href="./bus.html">
+                    <i class="fa fa-bus"></i> Buses
+                    </a>
+                </li>
+                <li class="option">
+                    <a href="./route.html">
+                    <i class="fa fa-road"></i> Routes    
+                    </a>
+                </li>
+                
+                <li class="option">
+                    <a href="./customer.html">
+                    <i class="fa fa-users"></i> Customers
+                    </a>
+                </li>
+                <li class="option">
+                    <a href="./booking.html">
+                    <i class="fa fa-ticket"></i> Bookings
+                    </a>
+                </li>
+                <li class="option">
+                    <a href="./seat.html">
+                    <i class="fa fa-th"></i> Seats
+                    </a>
+                </li>
+                <li class="option">
+                    <a href="./signup.html">
+                    <i class="fa fa-user-secret"></i> Add New Admin        
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div id="main-content">
+            <section id="welcome">
+                <ul>
+                    <li class="welcome-item">Welcome, 
+                        <span id="USER">
+                            Tenn Whiterose
+                        </span>
+                    </li>
+                    <li class="welcome-item">
+                        <button id="logout" class="btn-sm">
+                            <a href="../assets/partials/_logout.html">LOGOUT</a>
+                        </button>
+                    </li>
+                </ul>
+            </section>
+    
+            <section id="dashboard">
+                
+                <div id="status">
+                    <div id="Booking" class="info-box status-item">
+                        <div class="heading">
+                            <h5>Bookings</h5>
+                            <div class="info">
+                                <i class="fa fa-ticket"></i>
+                            </div>
+                        </div>
+                        <div class="info-content">
+                            <p>Total Bookings</p>
+                            <p class="num" data-target="45">
+                                999
+                            </p>
+                        </div>
+                        <a href="./booking.html">View More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                    <div id="Bus" class="info-box status-item">
+                        <div class="heading">
+                            <h5>Buses</h5>
+                            <div class="info">
+                                <i class="fa fa-bus"></i>
+                            </div>
+                        </div>
+                        <div class="info-content">
+                            <p>Total Buses</p>
+                            <p class="num" data-target="11">
+                                999
+                            </p>
+                        </div>
+                        <a href="./bus.html">View More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                    <div id="Route" class="info-box status-item">
+                        <div class="heading">
+                            <h5>Routes</h5>
+                            <div class="info">
+                                <i class="fa fa-road"></i>
+                            </div>
+                        </div>
+                        <div class="info-content">
+                            <p>Total Routes</p>
+                            <p class="num" data-target="36">
+                                999
+                            </p>
+                        </div>
+                        <a href="./route.html">View More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                    <div id="Seat" class="info-box status-item">
+                        <div class="heading">
+                            <h5>Seats</h5>
+                            <div class="info">
+                                <i class="fa fa-th"></i>
+                            </div>
+                        </div>
+                        <div class="info-content">
+                            <p>Total Seats</p>
+                            <p class="num" data-target="25">
+                                999
+                            </p>
+                        </div>
+                        <a href="./seat.html">View More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- <h3>User</h3> -->
+                <div id="user">
+                    <div id="Customer" class="info-box user-item">
+                        <div class="heading">
+                            <h5>Customers</h5>
+                            <div class="info">
+                                <i class="fa fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="info-content">
+                            <p>Total Customers</p>
+                            <p class="num" data-target="67">
+                                999
+                            </p>
+                        </div>
+                        <a href="./customer.html">View More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+                    <div id="Admin" class="info-box user-item">
+                        <div class="heading">
+                            <h5>Admins</h5>
+                            <div class="info">
+                                <i class="fa fa-user-secret"></i>
+                            </div>
+                        </div>
+                        <div class="info-content">
+                            <p>Total Admins</p>
+                            <p class="num" data-target="6">
+                                999
+                            </p>
+                        </div>
+                        <a href="#admin">View More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+
+                    <div id="Earning" class="info-box user-item">
+                        <div class="heading">
+                            <h5>Earnings</h5>
+                            <div class="info">
+                                <i class="fa fa-dollar"></i>
+                            </div>
+                        </div>
+                        <div class="info-content">
+                            <p>Total Earnings</p>
+                            <p class="num" data-target="45666">
+                                999
+                            </p>
+                        </div>
+                        <a href="#">View More <i class="fa fa-arrow-right"></i></a>
+                    </div>
+
+                </div>
+                <h4>Other Admin</h4>
+                <div id="admin">
+                    <div class="info-box admin-item">
+                        <img src="../assets/img/user-profile-min.png" height="100px" alt="Profile Pic">
+                        <h4>otherusername</h4>
+                        <p class="bio">Other Admin</p>
+                    </div>
+                    <div class="info-box admin-item">
+                        <img src="../assets/img/user-profile-min.png" height="100px" alt="Profile Pic">
+                        <h4>otherusername</h4>
+                        <p class="bio">Other Admin</p>
+                    </div>
+                </div>
+            </section>
+                <footer>
+                    <p>
+                        <i class="fa fa-copyright"></i> 2023 - Bus Ticket Booking System | Made with &#10084;&#65039; by <a href="https://lukzee.github.io/lukzeetech">SoftBrein</a>
+                        </p>
+                </footer>
+        </div>
+    </main>
+    <script src="../assets/scripts/admin_dashboard.js"></script>
+</body>
+</html>

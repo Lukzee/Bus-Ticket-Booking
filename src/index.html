@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Ticket Bookings</title>
+    <!-- google fonts -->
+    <link href="assets/fonts/css2.css" rel="stylesheet">
+    <!-- Font-awesome -->
+    <link rel="stylesheet" href="assets/font-awesome-4.7.0/css/font-awesome.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="assets/styles/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/styles/styles.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div>
+                <a href="#" class="nav-item nav-logo">SBTBS</a>
+            </div>
+            
+            <div>
+                <a href="#" class="login nav-item" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="fa fa-sign-in" style="margin-right: 0.4rem;"></i>Login</a>
+                <a href="indxex2.html" class="pnr nav-item">PNR Enquiry</a>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title" id="loginModalLabel">Login As Admin</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+            <form action="assets/partials/_handleLogin.php" method="POST">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username">
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password">
+                    <div class="form-text">We'll never share your password with anyone else.</div>
+                </div>
+                <button type="submit" class="btn btn-success" name="submit">Login</button>
+            </form>
+            </div>
+            <div class="modal-footer">
+            <!-- Add anything here in the future -->
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <section id="home">
+        <div id="route-search-form">
+            <h1>Bus Ticket Booking System</h1>
+
+            <p class="text-center">Welcome to Bus Ticket Booking System. Login now to manage bus tickets and much more. OR, simply scroll down to check the Ticket status using Passenger Name Record (PNR number)</p>
+
+            <center>
+                <button class="btn btn-danger " data-bs-toggle="modal" data-bs-target="#loginModal">Administrator Login</button>
+                
+            </center>
+
+            <br>
+            <center>
+            <a href="indxex2.html"><button class="btn btn-primary">Quick Stats <i class="fa fa-arrow-right"></i></button></a>
+            </center>
+            
+        </div>
+    </section>
+    
+     <!-- Option 1: Bootstrap Bundle with Popper -->
+     <script src="assets/scripts/bootstrap.bundle.min.js"></script>
+    <!-- External JS -->
+    <script src="assets/scripts/main.js"></script>
+</body>
+</html>

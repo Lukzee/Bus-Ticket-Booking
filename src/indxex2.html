@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Ticket Bookings</title>
+    <!-- google fonts -->
+    <link href="assets/fonts/css2.css" rel="stylesheet">
+    <!-- Font-awesome -->
+    <link rel="stylesheet" href="assets/font-awesome-4.7.0/css/font-awesome.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="assets/styles/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/styles/styles.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div>
+                <a href="#" class="nav-item nav-logo">SBTBS</a>
+            </div>
+            
+            <div>
+                <a href="#" class="login nav-item" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="fa fa-sign-in" style="margin-right: 0.4rem;"></i>Login</a>
+                <a href="index.html" class="pnr nav-item">Back</a>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title" id="loginModalLabel">Login As Admin</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+            <form action="assets/partials/_handleLogin.php" method="POST">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username">
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password">
+                    <div class="form-text">We'll never share your password with anyone else.</div>
+                </div>
+                <button type="submit" class="btn btn-success" name="submit">Login</button>
+            </form>
+            </div>
+            <div class="modal-footer">
+            <!-- Add anything here in the future -->
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div id="block"><br>
+        <section id="info-num">
+            <figure>
+                <img src="assets/img/route.svg" alt="Bus Route Icon" width="100px" height="100px">
+                <figcaption>
+                    <span class="num counter" data-target="36">999</span>
+                    <span class="icon-name">routes</span>
+                </figcaption>
+            </figure>
+            <figure>
+                <img src="assets/img/bus.svg" alt="Bus Icon" width="100px" height="100px">
+                <figcaption>
+                    <span class="num counter" data-target="30">999</span>
+                    <span class="icon-name">bus</span>
+                </figcaption>
+            </figure>
+            <figure>
+                <img src="assets/img/customer.svg" alt="Happy Customer Icon" width="100px" height="100px">
+                <figcaption>
+                    <span class="num counter" data-target="78">999</span>
+                    <span class="icon-name">happy customers</span>
+                </figcaption>
+            </figure>
+            <figure>
+                <img src="assets/img/ticket.svg" alt="Instant Ticket Icon" width="100px" height="100px">
+                <figcaption>
+                    <span class="num"><span class="counter" data-target="20">999</span> SEC</span> 
+                    <span class="icon-name">Instant Tickets</span>
+                </figcaption>
+            </figure>
+        </section>
+        <section id="pnr-enquiry">
+            <div id="pnr-form">
+                <h2>PNR ENQUIRY</h2>
+                <form action="" method="POST">
+                    <div>
+                        <input type="text" name="pnr" id="pnr" placeholder="Enter PNR">
+                    </div>
+                    <button type="submit" name="pnr-search">Submit</button>
+                </form>
+            </div>
+        </section>
+        
+        <footer>
+        <p>
+                        <i class="fa fa-copyright"></i> 2023 - Bus Ticket Booking System | Made with &#10084;&#65039; by <a href="https://lukzee.github.io/lukzeetech">SoftBrein</a>
+                        </p>
+        </footer>
+    </div>
+    
+    <!-- Delete Booking Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel"><i class="fa fa-exclamation-circle"></i></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+            <h2 class="text-center pb-4">
+                    Are you sure?
+            </h2>
+            <p>
+                Do you really want to delete your booking? <strong>This process cannot be undone.</strong>
+            </p>
+            <!-- Needed to pass pnr -->
+            <form action="" id="delete-form"  method="POST">
+                    <input id="delete-id" type="hidden" name="id">
+                    <input id="delete-booked-seat" type="hidden" name="booked_seat">
+                    <input id="delete-booked-bus" type="hidden" name="bus">
+            </form>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" form="delete-form" class="btn btn-primary btn-danger" name="deleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+     <!-- Option 1: Bootstrap Bundle with Popper -->
+     <script src="assets/scripts/bootstrap.bundle.min.js"></script>
+    <!-- External JS -->
+    <script src="assets/scripts/main.js"></script>
+</body>
+</html>
