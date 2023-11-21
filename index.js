@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain } = require("electron");
+const { app, BrowserWindow, ipcMain, screen } = require("electron"); // Include 'screen'
 const path = require('path');
 const url = require('url');
 const knex = require("knex");
@@ -7,45 +7,79 @@ const fs = require('fs');
 // Specify the path to the database file
 const dbPath = path.join(__dirname, 'database.sqlite');
 
-// Check if the database file exists
-if (!fs.existsSync(dbPath)) {
-    // If the database file doesn't exist, create it and perform necessary setup
-    const db = knex({
-        client: 'sqlite3',
-        connection: {
-            filename: dbPath
-        },
-        useNullAsDefault: true,
-    });
+// create database and perform necessary setup
+const db = knex({
+	client: 'sqlite3',
+	connection: {
+		filename: dbPath
+	},
+	useNullAsDefault: true,
+});
 
-    // Create 'users' table
-    db.schema.createTable('users', (table) => {
-        table.increments('user_id').primary();
-        table.string('user_fullname', 100).notNullable();
-        table.string('user_name', 30).notNullable();
-        table.string('user_password', 255).notNullable();
-        table.datetime('user_created').defaultTo(db.fn.now()).notNullable();
-    }).then(async () => {
-        console.log('Users table created');
+// Check if the 'users' table exists
+db.schema.hasTable('users').then((usersTableExists) => {
+	if (!usersTableExists) {
+		// Create 'users' table
+		db.schema.createTable('users', (table) => {
+			table.increments('user_id').primary();
+			table.string('user_fullname', 100).notNullable();
+			table.string('user_name', 30).notNullable();
+			table.string('user_password', 255).notNullable();
+			table.datetime('user_created').defaultTo(db.fn.now()).notNullable();
+		}).then(async () => {
+			console.log('Users table created');
 
-        // Insert the default record
-        await db('users').insert({
-            user_fullname: 'Super Admin',
-            user_name: 'admin',
-            user_password: 'password',
-        });
+			// Insert the default record
+			await db('users').insert({
+				user_fullname: 'Super Admin',
+				user_name: 'admin',
+				user_password: 'password',
+			});
 
-        console.log('Default record inserted into Users table');
-    }).catch((err) => {
-        console.error('Error creating Users table:', err);
-    });
-}
+			console.log('Default record inserted into Users table');
+		}).catch((err) => {
+			console.error('Error creating Users table:', err);
+		});
+	}
+}).catch((err) => {
+    console.error('Error checking if Users table exists:', err);
+});
+
+// Check if the 'buses' table exists
+db.schema.hasTable('buses').then((busesTableExists) => {
+	if (!busesTableExists) {
+		// Create 'buses' table
+		db.schema.createTable('buses', (table) => {
+			table.increments('id').primary();
+			table.string('bus_no', 30).notNullable();
+			table.string('bus_Pno', 20).notNullable();
+			table.integer('bus_seat').notNullable();
+			table.datetime('bus_created').defaultTo(db.fn.now()).notNullable();
+		}).then(() => {
+			console.log('Buses table created');
+		}).catch((err) => {
+			console.error('Error creating Buses table:', err);
+		});
+	}
+}).catch((err) => {
+    console.error('Error checking if buses table exists:', err);
+});
+
 
 // Electron app initialization
-app.on("ready", () => {
-	const { width, height } = electron.screen.getPrimaryDisplay().workAreaSize;
+app.on("ready", async () => {
+    const { width, height } = screen.getPrimaryDisplay().workAreaSize; // Change 'electron.screen' to 'screen'
 
-    let mainWindow = new BrowserWindow({ width: Math.round(width * 0.85), height: Math.round(height * 0.85), show: false });
+    let mainWindow = new BrowserWindow({
+		width: Math.round(width * 0.85),
+		height: Math.round(height * 0.85),
+		show: false,
+		webPreferences: {
+            nodeIntegration: true, // Enable Node.js integration
+            contextIsolation: false, // Disable context isolation
+        },
+	});
+
     mainWindow.loadURL(url.format({
         pathname: path.join(__dirname, 'src/index.html'),
         protocol: 'file',
@@ -59,12 +93,25 @@ app.on("ready", () => {
             // Fetch data from the 'users' table and send it to the renderer process
             const rows = await db.select("*").from("users");
             mainWindow.webContents.send("resultSent", rows);
+
+            // Fetch all buses and send them to the renderer process
+            const buses = await db.select('*').from('buses');
+            mainWindow.webContents.send('allBuses', buses);
+
+			// Check if the buses array is empty
+            if (buses.length === 0) {
+                // Display the "No Buses Found" section
+                mainWindow.webContents.send('displayNoBusesSection');
+            } else {
+                // Display the "Bus Status" section
+                mainWindow.webContents.send('displayBusStatusSection');
+            }
         } catch (error) {
             console.error('Error fetching data from Users table:', error);
         }
     });
 
-	// Event handler for user authentication
+    // Event handler for user authentication
     ipcMain.on('authenticateUser', async function (event, credentials) {
         try {
             const user = await db('users')
@@ -76,7 +123,14 @@ app.on("ready", () => {
 
             if (user) {
                 // Authentication successful
-                event.sender.send('authenticationResult', true);
+				event.sender.send('authenticationResult', true);
+				
+				// Load the admin dashboard page
+				mainWindow.loadURL(url.format({
+					pathname: path.join(__dirname, 'src/admin/dashboard.html'),
+					protocol: 'file',
+					slashes: true
+				}));
             } else {
                 // Authentication failed
                 event.sender.send('authenticationResult', false);
@@ -89,8 +143,113 @@ app.on("ready", () => {
             );
         }
     });
+
+	// Add Bus
+	ipcMain.on('addBus', async function (event, busData) {
+		try {
+			// Check if bus_no already exists
+			const existingBusNo = await db('buses').where('bus_no', busData.bus_no).first();
+			if (existingBusNo) {
+				event.sender.send('busValidationError', { field: 'bus_no', message: 'Bus Number already exists' });
+				return;
+			}
+
+			// Check if bus_Pno already exists
+			const existingBusPno = await db('buses').where('bus_Pno', busData.bus_Pno).first();
+			if (existingBusPno) {
+				event.sender.send('busValidationError', { field: 'bus_Pno', message: 'Plate Number already exists' });
+				return;
+			}
+
+			const busPnoRegex = /^[A-Z]{3}-\d{3}[A-Z]{2}$|^[A-Z]{3}-\d{4}[A-Z]{2}$/;
+			// Validate if bus_Pno matches the regex
+			if (!busPnoRegex.test(busData.bus_Pno)) {
+				event.sender.send('busValidationError', { field: 'bus_Pno', message: 'Invalid Plate Number format' });
+				return;
+			}
+
+			// If all validations pass, insert the bus data
+			await db('buses').insert({
+				bus_no: busData.bus_no,
+				bus_Pno: busData.bus_Pno,
+				bus_seat: busData.bus_seat,
+			});
+
+			// Fetch the updated list of buses from the database
+			const updatedBuses = await db.select('*').from('buses');
+
+			// Trigger the 'allBuses' event with the updated bus data
+			mainWindow.webContents.send('allBuses', updatedBuses);
+	
+			// Check if the buses array is empty
+			if (updatedBuses.length === 0) {
+				// Display the "No Buses Found" section
+				mainWindow.webContents.send('displayNoBusesSection');
+			} else {
+				// Display the "Bus Status" section
+				mainWindow.webContents.send('displayBusStatusSection');
+			}
+
+			event.sender.send('busAdded', 'Bus added successfully');
+		} catch (error) {
+			console.error('Error adding bus:', error);
+			event.sender.send('busValidationError', 'An error occurred while adding the bus');
+		}
+	});
+
+	// Event handler for updating bus
+    ipcMain.on('updateBus', async function (event, busData) {
+        try {
+            // Perform validations and update bus record in the 'buses' table
+            // Replace this with your actual validation logic
+            const validationResult = validateBusData(busData);
+            
+            if (validationResult === true) {
+                await db('buses')
+                    .where('id', busData.busId)
+                    .update({
+                        bus_no: busData.busNo,
+                        bus_Pno: busData.busPno,
+                        bus_seat: busData.busSeat,
+                    });
+
+                event.sender.send('updateBusResult', true);
+            } else {
+                event.sender.send('updateBusResult', false, validationResult);
+            }
+        } catch (error) {
+            console.error('Error during bus update:', error);
+            event.sender.send(
+                'updateBusResult',
+                'An error occurred during bus update. Please check the application logs.'
+            );
+        }
+    });
 });
 
+// Additional validation function for bus data
+function validateBusData(busData) {
+    // Replace this with your actual validation logic
+    if (busData.busNo.length === 0) {
+        return 'Bus number is required.';
+    }
 
+    if (busData.busPno.length === 0) {
+        return 'Bus plate number is required.';
+    }
 
-app.on("window-all-closed", () => { app.quit() })
+    // Add your regex validation for bus plate number here
+    const busPnoRegex = /^[A-Z]{3}-\d{3}[A-Z]{2}$|^[A-Z]{3}-\d{4}[A-Z]{2}$/;
+    if (!busPnoRegex.test(busData.busPno)) {
+        return 'Invalid bus plate number format.';
+    }
+
+    if (isNaN(busData.busSeat) || busData.busSeat <= 0) {
+        return 'Invalid number of seats.';
+    }
+
+    return true; // Validation passed
+}
+
+// Handle window-all-closed event
+app.on("window-all-closed", () => { app.quit() });

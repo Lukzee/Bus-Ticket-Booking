@@ -77,11 +77,23 @@
                     </li>
                     <li class="welcome-item">
                         <button id="logout" class="btn-sm">
-                            <a href="../assets/partials/_logout.html">LOGOUT</a>
+                            <a href="../index.html">LOGOUT</a>
                         </button>
                     </li>
                 </ul>
             </section>
+
+            <!-- Buses are not present -->
+            <div class="container mt-4">
+                <div id="noCustomers" class="alert alert-dark " role="alert" style="display: none;">
+                    <h1 class="alert-heading">No Buses Found!!</h1>
+                    <p class="fw-light">Be the first person to add one!</p>
+                    <hr>
+                    <div id="addCustomerAlert" class="alert alert-success" role="alert">
+                            Click on <button id="add-button" class="button btn-sm"type="button"data-bs-toggle="modal" data-bs-target="#addModal">ADD <i class="fa fa-plus"></i></button> to add a bus!
+                    </div>
+                </div>
+            </div>
 
             <!-- If Buses are present -->
             <section id="bus">
@@ -95,63 +107,17 @@
                     
                     <table class="table table-hover table-bordered">
                         <thead>
-                            <th>#</th>
-                            <th>Bus Number</th>
-                            <th>Actions</th>
+                            <tr>
+                                <th>#</th>
+                                <th>Bus Number</th>
+                                <th>Plate Number</th>
+                                <th>Seats</th>
+                                <th>Date Added</th>
+                                <th>Actions</th>
+                            </tr>
                         </thead>
                         
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td>
-                                CAS3300
-                            </td>
-                            <td>
-                                <button class="button edit-button " data-link="" data-id="1" data-busno="CAS3300">Edit</button>
-
-                                <button class="button delete-button" data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="1">Delete</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td>
-                                CAS3300
-                            </td>
-                            <td>
-                                <button class="button edit-button " data-link="" data-id="1" data-busno="CAS3300">Edit</button>
-
-                                <button class="button delete-button" data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="1">Delete</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td>
-                                CAS3300
-                            </td>
-                            <td>
-                                <button class="button edit-button " data-link="" data-id="1" data-busno="CAS3300">Edit</button>
-
-                                <button class="button delete-button" data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="1">Delete</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td>
-                                CAS3300
-                            </td>
-                            <td>
-                                <button class="button edit-button " data-link="" data-id="1" data-busno="CAS3300">Edit</button>
-
-                                <button class="button delete-button" data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="1">Delete</button>
-                            </td>
-                        </tr>
+                        <tbody id="allbuses"></tbody>
                     </table>
                 </div>
             </section>
@@ -167,13 +133,26 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form id="addBusForm" action="" method="POST">
+                        <form id="addBusForm">
                             <div class="mb-3">
                                 <label for="busnumber" class="form-label">Bus Number</label><br>
-
-                                </span>
+                                
                                 <input type="text" class="form-control" id="busnumber" name="busnumber" required>
-                                <span id="error" class="error">
+                                <span id="bus_no-error" class="error"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="platenumber" class="form-label">Plate Number</label><br>
+                                
+                                <input type="text" class="form-control" id="platenumber" name="platenumber" required>
+                                <span id="bus_Pno-error" class="error"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="seats" class="form-label">Seats</label><br>
+                                
+                                <input type="number" class="form-control" id="seats" name="seats" required>
+                                <span id="seat-error" class="error"></span>
                             </div>
                             <button type="submit" class="btn btn-success" name="submit">Submit</button>
                         </form>
@@ -215,5 +194,6 @@
     <script src="../assets/scripts/admin_bus.js"></script>
     <!-- Option 1: Bootstrap Bundle with Popper -->
     <script src="../assets/scripts/bootstrap.bundle.min.js"></script>
+    <script src="../renderer.js"></script>
 </body>
 </html>
