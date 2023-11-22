@@ -1,20 +1,3 @@
-const resultRows = document.querySelectorAll("tbody tr");
-const editBtns = document.querySelectorAll(".edit-button");
-const deleteBtns = document.querySelectorAll(".delete-button");
-const table = document.querySelector("table");
-
-// resultRows.forEach(row => 
-//     // row.addEventListener("click", editOrDelete)  
-//     console.log('clicked')
-// );
-
-// if(table)
-// {
-//     table.addEventListener("click", collapseForm);
-// }
-
-// const table = document.querySelector("table");
-
 document.addEventListener('click', function (event) {
     const targetClassList = event.target.classList;
 
@@ -47,6 +30,11 @@ function collapseForm(evt) {
     }
 }
 
+function callUpdateBusForm() {
+    // Use window.updateBusForm to access the exported function
+    window.updateBusForm();
+}
+
 function editOrDelete(evt) {
     if (evt.target.classList.contains("edit-button")) {
         // Disable the button
@@ -63,7 +51,7 @@ function editOrDelete(evt) {
                     <input type="text" class="form-control" id="seatsno" value="${evt.target.dataset.seatsno}">
 
                     <div class="d-flex justify-content-between">
-                        <button type="submit" class="btn btn-success btn-sm" name="edit">SUBMIT</button>
+                        <button type="button" class="btn btn-success btn-sm" onclick="callUpdateBusForm()">SUBMIT</button>
                         <button type="button" class="btn-close align-self-center"></button>
                     </div>
                 </form>

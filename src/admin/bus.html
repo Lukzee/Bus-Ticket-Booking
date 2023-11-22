@@ -46,11 +46,6 @@
                 </li>
                 
                 <li class="option">
-                    <a href="./customer.html">
-                    <i class="fa fa-users"></i> Customers
-                    </a>
-                </li>
-                <li class="option">
                     <a href="./booking.html">
                     <i class="fa fa-ticket"></i> Bookings
                     </a>
@@ -178,22 +173,22 @@
                 <p>
                     Do you really want to delete this bus? <strong>This process cannot be undone.</strong>
                 </p>
-                <!-- Needed to pass id -->
-                <form action="" id="delete-form"  method="POST">
-                    <input id="delete-id" type="hidden" name="id">
-                </form>
             </div>
             <div class="modal-footer d-flex justify-content-center">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" form="delete-form" name="delete" class="btn btn-danger">Delete</button>
+                <!-- Needed to pass id -->
+                <form id="delete-form">
+                    <input id="delete-id" type="hidden" name="id">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
             </div>
             </div>
         </div>
     </div>
     <!-- External JS -->
-    <script src="../assets/scripts/admin_bus.js"></script>
     <!-- Option 1: Bootstrap Bundle with Popper -->
     <script src="../assets/scripts/bootstrap.bundle.min.js"></script>
     <script src="../renderer.js"></script>
+    <script src="../assets/scripts/admin_bus.js"></script>
 </body>
 </html>

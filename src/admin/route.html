@@ -46,11 +46,6 @@
                 </li>
                 
                 <li class="option">
-                    <a href="./customer.html">
-                    <i class="fa fa-users"></i> Customers
-                    </a>
-                </li>
-                <li class="option">
                     <a href="./booking.html">
                     <i class="fa fa-ticket"></i> Bookings
                     </a>
@@ -96,89 +91,12 @@
                     <table class="table table-hover table-bordered">
                         <thead>
                             <th>ID</th>
-                            <th>Via Cities</th>
-                            <th>Bus</th>
-                            <th>Departure Date</th>
-                            <th>Departure Time</th>
+                            <th>State</th>
                             <th>Cost</th>
                             <th>Actions</th>
                         </thead>
                         
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td>
-                                Borno
-                            </td>
-                            <td>
-                                CDFTTT3
-                            </td>
-                            <td>
-                                2021-10-19
-                            </td>
-                            <td>
-                                10:30:00
-                            </td>
-                            <td>
-                                NGN 34444
-                            </td>
-                            <td>
-                                <button class="button edit-button " data-link="" data-id="1" data-cities="Borno" data-cost="34444" data-date="2021-10-19" data-time="10:30:00" data-busno="CDFTTT3">Edit</button>
-
-                                <button class="button delete-button" data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="1">Delete</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td>
-                                Borno
-                            </td>
-                            <td>
-                                CDFTTT3
-                            </td>
-                            <td>
-                                2021-10-19
-                            </td>
-                            <td>
-                                10:30:00
-                            </td>
-                            <td>
-                                NGN 34444
-                            </td>
-                            <td>
-                                <button class="button edit-button " data-link="" data-id="1" data-cities="Borno" data-cost="34444" data-date="2021-10-19" data-time="10:30:00" data-busno="CDFTTT3">Edit</button>
-
-                                <button class="button delete-button" data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="1">Delete</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td>
-                                Borno
-                            </td>
-                            <td>
-                                CDFTTT3
-                            </td>
-                            <td>
-                                2021-10-19
-                            </td>
-                            <td>
-                                10:30:00
-                            </td>
-                            <td>
-                                NGN 34444
-                            </td>
-                            <td>
-                                <button class="button edit-button " data-link="" data-id="1" data-cities="Borno" data-cost="34444" data-date="2021-10-19" data-time="10:30:00" data-busno="CDFTTT3">Edit</button>
-
-                                <button class="button delete-button" data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="1">Delete</button>
-                            </td>
-                        </tr>
+                        <tbody id="allroutes"></tbody>
                     </table>
                 </div>
             </section>
@@ -194,35 +112,16 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form id="addRouteForm" action="" method="POST">
+                        <form id="addRouteForm">
                             <div class="mb-3">
-                                    <label for="viaCities" class="form-label">Via Cities</label>
-                                <input type="text" class="form-control" id="viaCities" name="viaCities" placeholder="Comma Separated List" required>
-                                <span id="error">
-
-                                </span>
+                                <label for="viaCities" class="form-label">Via Cities</label>
+                                <input type="text" class="form-control" id="viaCities" name="viaCities" placeholder="City/State" required>
+                                <span id="error" class="error"></span>
                             </div>
-                            <input type="hidden" id="busJson" name="busJson" value=''>
-                            <div class="mb-3">
-                                <label for="busno" class="form-label">Bus Number</label>
-                                <!-- Search Functionality -->
-                                <div class="searchBus">
-                                    <input type="text" class="form-control  busnoInput" id="busno" name="busno" required>
-                                    <div class="sugg">
-                                    </div>
-                                </div>
-                            </div>
+                            
                             <div class="mb-3">
                                 <label for="stepCost" class="form-label">Cost</label>
                                 <input type="number" class="form-control" id="stepCost" name="stepCost" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="date" class="form-label">Departure Date</label>
-                                <input type="date" name="dep_date" id="date" min="" value="" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="time" class="form-label">Departure Time</label>
-                                <input type="time" name="dep_time" id="time" min="" required>
                             </div>
                             <button type="submit" class="btn btn-success" name="submit">Submit</button>
                         </form>
@@ -234,7 +133,7 @@
                 </div>
         </div>
         <!-- Delete Modal -->
-        <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <!-- <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
             <div class="modal-header">
@@ -248,7 +147,7 @@
                 <p>
                     Do you really want to delete this route? <strong>This process cannot be undone.</strong>
                 </p>
-                <!-- Needed to pass id -->
+                
                 <form action="" id="delete-form"  method="POST">
                     <input id="delete-id" type="hidden" name="id">
                 </form>
@@ -259,10 +158,11 @@
             </div>
             </div>
         </div>
-        </div>
+        </div> -->
     <!-- External JS -->
-    <script src="../assets/scripts/admin_routes.js"></script>
     <!-- Option 1: Bootstrap Bundle with Popper -->
     <script src="../assets/scripts/bootstrap.bundle.min.js"></script>
+    <script src="../renderer.js"></script>
+    <script src="../assets/scripts/admin_routes.js"></script>
 </body>
 </html>

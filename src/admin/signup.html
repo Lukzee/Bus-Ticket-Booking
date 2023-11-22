@@ -1,6 +1,3 @@
-<!-- Show these admin pages only when the admin is logged in -->
-<?php  require '../assets/partials/_admin-check.php';   ?>
-
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -49,11 +46,6 @@
                 </li>
                 
                 <li class="option">
-                    <a href="./customer.html">
-                    <i class="fa fa-users"></i> Customers
-                    </a>
-                </li>
-                <li class="option">
                     <a href="./booking.html">
                     <i class="fa fa-ticket"></i> Bookings
                     </a>
@@ -86,11 +78,13 @@
                 </ul>
             </section>
 
+            <div class="my-0 alert alert-dismissible fade show" role="alert"></div>
+
             <section id="add-admin">
                 <div>
                     <div id="signupForm">
                         <h2>ADD NEW ADMIN</h2>
-                        <form action="" method="POST">
+                        <form id="addAdminForm">
                             <div>
                                 <input type="text" name="firstName" placeholder="First Name*">
                                 <input type="text" name="lastName" placeholder="Last Name*" required>
@@ -106,7 +100,7 @@
                                 <input id="confPassword" type="password" name="confPassword" placeholder="Confirm Password*" required>
                                 <span id="confPassErr" class="error"></span>
                             </div>
-                            <button id="signup-btn" type="submit" name="signup">PROCEED</button>
+                            <button type="submit" class="btn btn-success" name="submit">PROCEED</button>
                         </form>
                     </div>
                 </div>
@@ -114,9 +108,8 @@
                 </div>
             </section>
         </div>
-    <script src="../assets/scripts/admin_signup.js">
-    </script>
     <!-- Option 1: Bootstrap Bundle with Popper -->
     <script src="../assets/scripts/bootstrap.bundle.min.js"></script>
+    <script src="../renderer.js"></script>
 </body>
 </html>

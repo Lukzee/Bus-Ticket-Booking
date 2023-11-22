@@ -65,6 +65,55 @@ db.schema.hasTable('buses').then((busesTableExists) => {
     console.error('Error checking if buses table exists:', err);
 });
 
+// Check if the 'routes' table exists
+db.schema.hasTable('routes').then((routesTableExists) => {
+	if (!routesTableExists) {
+		// Create 'buses' table
+		db.schema.createTable('routes', (table) => {
+			table.increments('id').primary();
+			table.string('route_cities', 255).notNullable();
+			table.integer('route_step_cost').notNullable();
+			table.datetime('route_created').defaultTo(db.fn.now()).notNullable();
+		}).then(() => {
+			console.log('Routes table created');
+
+			// Insert records if the table is empty
+			db('routes').count('* as count').first().then((rowCount) => {
+				if (rowCount.count === 0) {
+					// Insert records for cities from all the 36 states in Nigeria excluding Borno with a dummy cost
+					const cities = [
+						'Lagos', 'Abuja', 'Port Harcourt', 'Ibadan', 'Kano', 'Kaduna', 'Enugu',
+						'Calabar', 'Owerri', 'Abeokuta', 'Jos', 'Uyo', 'Maiduguri', 'Sokoto',
+						'Benin City', 'Aba', 'Warri', 'Akure', 'Bauchi', 'Makurdi', 'Oshogbo',
+						'Katsina', 'Ado Ekiti', 'Ilorin', 'Minna', 'Gombe', 'Onitsha', 'Awka',
+						'Abakaliki', 'Yenagoa', 'Yola', 'Jalingo', 'Lafia', 'Lokoja'
+					];
+					const dummyCost = 5000; // Change this to your desired dummy cost
+
+					const insertPromises = cities.map((city) => {
+						return db('routes').insert({
+							route_cities: city,
+							route_step_cost: dummyCost,
+						});
+					});
+
+					Promise.all(insertPromises).then(() => {
+						console.log('Records inserted into Routes table');
+					}).catch((err) => {
+						console.error('Error inserting records into Routes table:', err);
+					});
+				}
+			}).catch((err) => {
+				console.error('Error counting rows in Routes table:', err);
+			});
+		}).catch((err) => {
+			console.error('Error creating Routes table:', err);
+		});
+	}
+}).catch((err) => {
+    console.error('Error checking if routes table exists:', err);
+});
+
 
 // Electron app initialization
 app.on("ready", async () => {
@@ -106,6 +155,10 @@ app.on("ready", async () => {
                 // Display the "Bus Status" section
                 mainWindow.webContents.send('displayBusStatusSection');
             }
+
+			// Fetch all buses and send them to the renderer process
+            const routes = await db.select('*').from('routes').orderBy('route_cities', 'asc');
+            mainWindow.webContents.send('allRoutes', routes);
         } catch (error) {
             console.error('Error fetching data from Users table:', error);
         }
@@ -197,6 +250,61 @@ app.on("ready", async () => {
 		}
 	});
 
+	// Add Route
+	ipcMain.on('addRoute', async function (event, routeData) {
+		try {
+			// Check if route cities already exist
+			const existingRoute = await db('routes').where('route_cities', routeData.route_cities).first();
+			if (existingRoute) {
+				event.sender.send('routeValidationError', { field: 'viaCities', message: 'Route already exists' });
+				return;
+			}
+
+			// If all validations pass, insert the route data
+			await db('routes').insert({
+				route_cities: routeData.route_cities,
+				route_step_cost: routeData.route_step_cost,
+			});
+
+			// Fetch the updated list of routes from the database
+			const updatedRoutes = await db.select('*').from('routes').orderBy('route_cities', 'asc');
+
+			// Trigger the 'allRoutes' event with the updated route data
+			mainWindow.webContents.send('allRoutes', updatedRoutes);
+
+			event.sender.send('routeAdded', 'Route added successfully');
+		} catch (error) {
+			console.error('Error adding route:', error);
+			event.sender.send('routeValidationError', 'An error occurred while adding the route');
+		}
+	});
+
+	// Add Admin
+	ipcMain.on('addAdmin', async function (event, adminData) {
+		try {
+			// Check if the username already exists
+			const existingUsername = await db('users').where('user_name', adminData.username).first();
+			if (existingUsername) {
+				event.sender.send('adminError', 'Username already exists');
+				return;
+			}
+
+			// If the username is unique, insert the admin data
+			await db('users').insert({
+				user_fullname: `${adminData.firstName} ${adminData.lastName}`,
+				user_name: adminData.username,
+				user_password: adminData.password,
+			});
+
+			// Emit success event
+			event.sender.send('adminAdded', 'Account created successfully');
+		} catch (error) {
+			console.error('Error adding admin:', error);
+			// Emit error event
+			event.sender.send('adminError', 'An error occurred while adding the admin');
+		}
+	});
+
 	// Event handler for updating bus
     ipcMain.on('updateBus', async function (event, busData) {
         try {
@@ -225,6 +333,47 @@ app.on("ready", async () => {
             );
         }
     });
+
+	// Event handler for updating bus
+    ipcMain.on('updateRoute', async function (event, routeData) {
+        try {
+			await db('routes')
+				.where('id', routeData.routid)
+				.update({
+					route_cities: routeData.cities,
+					route_step_cost: routeData.cost,
+				});
+
+			event.sender.send('updateRouteResult', true);
+        } catch (error) {
+            console.error('Error during routes update:', error);
+            event.sender.send(
+                'updateRouteResult',
+                'An error occurred during routes update. Please check the application logs.'
+            );
+        }
+    });
+
+	// Event handler for deleting bus
+	ipcMain.on('deleteBus', async function (event, busIdToDelete) {
+		try {
+			// Check if the bus ID exists before attempting to delete
+			const busExists = await db('buses').where('id', busIdToDelete).first();
+
+			if (busExists) {
+				await db('buses').where('id', busIdToDelete).del();
+				event.sender.send('deleteBusResult', true);
+			} else {
+				event.sender.send('deleteBusResult', false, 'Bus ID not found.');
+			}
+		} catch (error) {
+			console.error('Error during bus deletion:', error);
+			event.sender.send(
+				'deleteBusResult',
+				'An error occurred during bus deletion. Please check the application logs.'
+			);
+		}
+	});
 });
 
 // Additional validation function for bus data

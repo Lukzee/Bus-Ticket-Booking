@@ -45,11 +45,6 @@
                     </a>
                 </li>
                 
-                <li class="option">
-                    <a href="./customer.html">
-                    <i class="fa fa-users"></i> Customers
-                    </a>
-                </li>
                 <li class="option active">
                     <a href="./booking.html">
                     <i class="fa fa-ticket"></i> Bookings
@@ -223,61 +218,62 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form id="addBookingForm" action="" method="POST">
-                            <!-- Passing Route JSON -->
-                            <input type="hidden" id="routeJson" name="routeJson" value=''>
-                            <!-- Passing Customer JSON -->
-                            <input type="hidden" id="customerJson" name="customerJson" value=''>
-                            <!-- Passing Seat JSON -->
-                            <input type="hidden" id="seatJson" name="seatJson" value=''>
+                        <form id="addBookingForm">
+                            <input type="hidden" id="routeJson">
+                            <input type="hidden" id="busJson">
+                            <div class="mb-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="cname" class="form-label">Customer Name</label>
+                                        <input type="text" class="form-control" id="cname" name="cname">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="cphone" class="form-label">Contact Number</label>
+                                        <input type="tel" class="form-control" id="cphone" name="cphone">
+                                    </div>
+                                </div>
+                            </div>
 
                             <div class="mb-3">
-                                <label for="cid" class="form-label">Customer ID</label>
-                                <!-- Search Functionality -->
-                                <div class="searchQuery">
-                                    <input type="text" class="form-control searchInput" id="cid" name="cid">
-                                    <div class="sugg">
-                                        
+                                <label for="caddress" class="form-label">Address</label>
+                                <input type="text" class="form-control" id="caddress" name="caddress">
+                            </div><br>
+                            
+                            <div class="mb-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="nokname" class="form-label">Next of Kin Name</label>
+                                        <input type="text" class="form-control" id="nokname" name="nokname">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="nokphone" class="form-label">Contact Number</label>
+                                        <input type="tel" class="form-control" id="nokphone" name="nokphone">
                                     </div>
                                 </div>
                             </div>
-                            <div class="mb-3">
-                                <label for="cname" class="form-label">Customer Name</label>
-                                <input type="text" class="form-control" id="cname" name="cname" readonly>
-                            </div>
-                            <div class="mb-3">
-                                <label for="cphone" class="form-label">Contact Number</label>
-                                <input type="tel" class="form-control" id="cphone" name="cphone" readonly>
-                            </div>
-                            <div class="mb-3">
-                                <label for="routeSearch" class="form-label">Route</label>
-                                <!-- Search Functionality -->
-                                <div class="searchQuery">
-                                    <input type="text" class="form-control searchInput" id="routeSearch" name="routeSearch">
-                                    <div class="sugg">
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Send the route_id -->
-                            <input type="hidden" name="route_id" id="route_id">
-                            <!-- Send the departure timing too -->
-                            <input type="hidden" name="dep_timing" id="dep_timing">
 
                             <div class="mb-3">
-                                <label for="sourceSearch" class="form-label">Source</label>
-                                <!-- Search Functionality -->
-                                <div class="searchQuery">
-                                    <input type="text" class="form-control searchInput" id="sourceSearch" name="sourceSearch">
-                                    <div class="sugg">
-                                    </div>
-                                </div>
-                            </div>
+                                <label for="nokaddress" class="form-label">Address</label>
+                                <input type="text" class="form-control" id="nokaddress" name="nokaddress">
+                            </div><br>
+                            
                             <div class="mb-3">
                                 <label for="destinationSearch" class="form-label">Destination</label>
                                 <!-- Search Functionality -->
                                 <div class="searchQuery">
                                     <input type="text" class="form-control searchInput" id="destinationSearch" name="destinationSearch">
                                     <div class="sugg">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="busSearch" class="form-label">Bus</label>
+                                <!-- Search Functionality -->
+                                <div class="searchQuery">
+                                    <input type="text" class="form-control searchInput" id="busSearch" name="busSearch">
+                                    <div class="bsugg">
                                     </div>
                                 </div>
                             </div>
@@ -401,8 +397,8 @@
             </div>
         </div>
     </div>
-    <script src="../assets/scripts/admin_booking.js"></script>
     <!-- Option 1: Bootstrap Bundle with Popper -->
     <script src="../assets/scripts/bootstrap.bundle.min.js"></script>
+    <script src="../assets/scripts/admin_booking.js"></script>
 </body>
 </html>
