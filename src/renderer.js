@@ -2,6 +2,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     const { ipcRenderer } = require('electron');
 
+    // fetch all
+    // ipcRenderer.send('fetchBuses');
+    // ipcRenderer.send('fetchBooking');
+    // ipcRenderer.send('fetchRoutes');
+
     // Handle the login form submission
     const loginForm = document.getElementById('loginForm');
     if (loginForm) {
@@ -71,7 +76,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Handle bus added success message
     ipcRenderer.on('busAdded', function (event, message) {
-        alert(message); // Display a success message (you can customize this)
+        // Send a message to the main process to show the success message box
+        ipcRenderer.send('showMessageBox', { type: 'info', buttons: ['OK'], title: 'Success', message: message });
+
+        ipcRenderer.send('fetchBuses');
     });
 
     // Add Route
@@ -100,7 +108,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Handle route added success message
     ipcRenderer.on('routeAdded', function (event, message) {
-        alert(message); // Display a success message (you can customize this)
+        // Send a message to the main process to show the success message box
+        ipcRenderer.send('showMessageBox', { type: 'info', buttons: ['OK'], title: 'Success', message: message });
+
+        ipcRenderer.send('fetchRoutes');
     });
 
     // Add Admin
@@ -155,14 +166,6 @@ document.addEventListener('DOMContentLoaded', () => {
         alertDiv.style.display = 'block';
     });
 
-    // Hide the alert on close button click
-    document.addEventListener('click', function (event) {
-        if (event.target.classList.contains('btn-close')) {
-            const alertDiv = document.querySelector('.alert');
-            alertDiv.style.display = 'none';
-        }
-    });
-
     // Add Bookings
     const addBookingForm = document.getElementById('addBookingForm');
     if (addBookingForm) {
@@ -204,7 +207,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (response.success) {
             // Booking inserted successfully
             console.log('Booking inserted successfully with ID:', response.bookingData.id);
-            alert('Booking inserted successfully');
+            
+            // Send a message to the main process to show the success message box
+            ipcRenderer.send('showMessageBox', { type: 'info', buttons: ['OK'], title: 'Success', message: 'Booking inserted successfully' });
+
             localStorage.setItem('newBooked', response.bookingData.id);
 
             // Extract date from booking_maked and format it
@@ -224,17 +230,16 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('addBookingForm').reset();
             
             // Hide the booking modal
-            document.getElementById('addModal').style.display = 'none';
-            document.getElementById('addModal').classList.remove('show');
+            $('#addModal').modal('hide');
 
             // Show the modal
-            document.getElementById('btModal').style.display = 'block';
-            document.getElementById('btModal').classList.add('show');
+            $('#btModal').modal('show');
 
             // Optionally, you can perform additional actions after successful booking insertion
+            ipcRenderer.send('fetchBooking');
         } else {
-            // Booking insertion failed
-            alert('Error inserting booking record:', response.error);
+            // Send a message to the main process to show the success message box
+            ipcRenderer.send('showMessageBox', { type: 'error', buttons: ['OK'], title: 'Error', message: `Error inserting booking record: ${response.error}` });
 
             // Optionally, you can show an error message or update UI accordingly
         }
@@ -300,6 +305,30 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Append row to the table body
                 allBusesTableBody.appendChild(row);
             });
+
+            // Check if DataTable is initialized
+            if ($.fn.DataTable.isDataTable('.example')) {
+                $('.example').DataTable().destroy();
+            }
+            
+            var table = $(".example").DataTable({
+                lengthChange: false,
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'pdf',
+                        title: 'BORNO EXPRESS BUS LIST'
+                    },
+                    {
+                        extend: 'excelHtml5',
+                        title: 'BORNO EXPRESS BUS LIST'
+                    },
+                ]
+            });
+
+            // Redraw the DataTable
+            table.clear();
+            table.rows.add($(allBusesTableBody.innerHTML)).draw();
         }
     }
 
@@ -630,15 +659,18 @@ document.addEventListener('DOMContentLoaded', () => {
     ipcRenderer.on('updateBusResult', function (event, result) {
         if (result === true) {
             // Display success message or perform necessary actions for successful update
-            alert('Bus update successful');
-            location.reload();
+            // Send a message to the main process to show the success message box
+            ipcRenderer.send('showMessageBox', { type: 'info', buttons: ['OK'], title: 'Success', message: 'Bus update successful' });
+    
+            ipcRenderer.send('fetchBuses');
         } else {
             // Display an error message or perform necessary actions for failed update
-            alert('Bus update failed');
+            // Send a message to the main process to show the success message box
+            ipcRenderer.send('showMessageBox', { type: 'error', buttons: ['OK'], title: 'Error', message: 'Bus update failed' });
         }
     });
 
-    // Handle the bus update form submission
+    // Handle the Route update form submission
     function updateRouteForm() {
         const routid = document.getElementById('routid').value;
         const cities = document.getElementById('cities').value;
@@ -648,15 +680,18 @@ document.addEventListener('DOMContentLoaded', () => {
         ipcRenderer.send('updateRoute', { routid, cities, cost });
     }
 
-    // Handle bus update result
+    // Handle Route update result
     ipcRenderer.on('updateRouteResult', function (event, result) {
         if (result === true) {
             // Display success message or perform necessary actions for successful update
-            alert('Route update successful');
-            location.reload();
+            // Send a message to the main process to show the success message box
+            ipcRenderer.send('showMessageBox', { type: 'info', buttons: ['OK'], title: 'Success', message: 'Route update successful' });
+    
+            ipcRenderer.send('fetchRoutes');
         } else {
             // Display an error message or perform necessary actions for failed update
-            alert('Route update failed');
+            // Send a message to the main process to show the success message box
+            ipcRenderer.send('showMessageBox', { type: 'error', buttons: ['OK'], title: 'Error', message: 'Route update failed' });
         }
     });
 
@@ -671,15 +706,18 @@ document.addEventListener('DOMContentLoaded', () => {
         ipcRenderer.send('updateBooking', { bookid, bookcname, bookcphone });
     }
 
-    // Handle bus update result
+    // Handle booking update result
     ipcRenderer.on('updateBookingsResult', function (event, result) {
         if (result === true) {
             // Display success message or perform necessary actions for successful update
-            alert('Booking update successful');
-            location.reload();
+            // Send a message to the main process to show the success message box
+            ipcRenderer.send('showMessageBox', { type: 'info', buttons: ['OK'], title: 'Success', message: 'Booking update successful' });
+    
+            ipcRenderer.send('fetchBooking');
         } else {
             // Display an error message or perform necessary actions for failed update
-            alert('Booking update failed');
+            // Send a message to the main process to show the success message box
+            ipcRenderer.send('showMessageBox', { type: 'error', buttons: ['OK'], title: 'Error', message: 'Booking update failed' });
         }
     });
 
@@ -702,12 +740,16 @@ document.addEventListener('DOMContentLoaded', () => {
     ipcRenderer.on('deleteBusResult', function (event, result) {
         if (result === true) {
             // Display success message or perform necessary actions for successful deletion
-            alert('Bus deletion successful');
-            location.reload();
+            // Send a message to the main process to show the success message box
+            ipcRenderer.send('showMessageBox', { type: 'info', buttons: ['OK'], title: 'Success', message: 'Bus deletion successful' });
+    
+            ipcRenderer.send('fetchBuses');
         } else {
             // Display an error message or perform necessary actions for failed deletion
-            alert('Bus deletion failed');
+            // Send a message to the main process to show the success message box
+            ipcRenderer.send('showMessageBox', { type: 'error', buttons: ['OK'], title: 'Error', message: 'Bus deletion failed' });
         }
+        $('#deleteModal').modal('hide');
     });
     
     // Handle the booking deletion form submission
@@ -727,12 +769,16 @@ document.addEventListener('DOMContentLoaded', () => {
     ipcRenderer.on('deleteBookingResult', function (event, result) {
         if (result === true) {
             // Display success message or perform necessary actions for successful deletion
-            alert('Booking deletion successful');
-            location.reload();
+            // Send a message to the main process to show the success message box
+            ipcRenderer.send('showMessageBox', { type: 'info', buttons: ['OK'], title: 'Success', message: 'Booking deletion successful' });
+    
+            ipcRenderer.send('fetchBooking');
         } else {
             // Display an error message or perform necessary actions for failed deletion
-            alert('Booking deletion failed');
+            // Send a message to the main process to show the success message box
+            ipcRenderer.send('showMessageBox', { type: 'error', buttons: ['OK'], title: 'Error', message: 'Booking deletion failed' });
         }
+        $('#deleteModal').modal('hide');
     });
 
 

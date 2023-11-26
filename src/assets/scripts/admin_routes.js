@@ -12,22 +12,25 @@ function collapseForm(evt) {
     if (evt.target.className.includes("btn-close")) {
         const collapseRow = evt.target.closest("tr");
 
-        // Find the previous row
-        const previousRow = collapseRow.previousElementSibling;
+        if (collapseRow) {
+            // Find the previous row
+            const previousRow = collapseRow.previousElementSibling;
 
-        if (previousRow) {
-            // Find and undisable the edit button
-            const editBtn = previousRow.querySelector(".edit-button");
-            if (editBtn) {
-                editBtn.disabled = false;
-                editBtn.classList.remove("disabled");
+            if (previousRow) {
+                // Find and undisable the edit button
+                const editBtn = previousRow.querySelector(".edit-button");
+                if (editBtn) {
+                    editBtn.disabled = false;
+                    editBtn.classList.remove("disabled");
+                }
             }
-        }
 
-        // Remove the collapsed row
-        collapseRow.remove();
+            // Remove the collapsed row
+            collapseRow.remove();
+        }
     }
 }
+
 
 function callUpdateRouteForm() {
     // Use window.updateBusForm to access the exported function

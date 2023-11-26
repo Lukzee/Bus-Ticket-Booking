@@ -14,6 +14,10 @@
     <!-- External CSS -->
     <link href="../assets/styles/admin.css" rel="stylesheet">
     <link href="../assets/styles/admin-options.css" rel="stylesheet">
+    <!-- DataTables -->
+    <link rel="stylesheet" href="../assets/datatables/dataTables.bootstrap.css">
+    <!-- DataTables Buttons CSS -->
+    <link rel="stylesheet" href="../assets/datatables/buttons.bootstrap.min.css">
     <style>
         #seatsDiagram td.disabled {
             background-color: black;
@@ -103,7 +107,7 @@
                     <div>
                         <button id="add-button" class="button btn-sm"type="button"data-bs-toggle="modal" data-bs-target="#addModal">Add Bookings <i class="fa fa-plus"></i></button>
                     </div>
-                    <table class="table table-hover table-bordered">
+                    <table class="table table-hover table-bordered example">
                         <thead>
                             <th>#</th>
                             <th>PNR</th>
@@ -358,8 +362,22 @@
     </div>
     <!-- Option 1: Bootstrap Bundle with Popper -->
     <script src="../assets/scripts/jquery-1.11.1.min.js"></script>
+    <script src="../assets/scripts/jquery.js"></script>
     <script src="../assets/scripts/admin_booking.js"></script>
     <script src="../assets/scripts/bootstrap.bundle.min.js"></script>
     <script src="../renderer.js"></script>
+
+    <!-- DataTables -->
+    <script src="../assets/datatables/jquery.dataTables.min.js"></script>
+    <script src="../assets/datatables/dataTables.bootstrap.min.js"></script>
+
+    <!-- DataTables Buttons JavaScript -->
+    <script src="../assets/datatables/dataTables.buttons.min.js"></script>
+    <!-- jszip JavaScript library -->
+    <script src="../assets/datatables/jszip.min.js"></script>
+    <!-- pdfmake JavaScript library -->
+    <script src="../assets/datatables/pdfmake.min.js"></script>
+    <script src="../assets/datatables/vfs_fonts.js"></script>
+    <script src="../assets/datatables/buttons.html5.min.js"></script>
 </body>
 </html>

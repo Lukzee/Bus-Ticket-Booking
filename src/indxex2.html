@@ -95,6 +95,7 @@
                 <h2>PNR ENQUIRY</h2>
                 <form>
                     <div>
+                        <div class="alert-danger text-center" id="pnr-s-res"></div>
                         <input type="text" name="pnr" id="pnr" placeholder="Enter PNR">
                     </div>
                     <button type="button" onclick="pnrSearch()">Submit</button>
@@ -103,9 +104,9 @@
         </section>
         
         <footer>
-        <p>
-                        <i class="fa fa-copyright"></i> 2023 - Bus Ticket Booking System | Made with &#10084;&#65039; by <a href="#">SoftBrein</a>
-                        </p>
+            <p>
+                <i class="fa fa-copyright"></i> 2023 - Bus Ticket Booking System | Made with &#10084;&#65039; by <a href="#">SoftBrein</a>
+            </p>
         </footer>
     </div>
     
@@ -120,13 +121,18 @@
         function pnrSearch() {
             let inputString = document.getElementById('pnr').value;
             let parts = inputString.split('-'),
-            result;
+            result,
+            response = document.getElementById('pnr-s-res');
 
             if (parts.length === 2) {
                 result = parts[1];
                 console.log(result);
             } else {
-                alert("Invalid PNR number (Passenger Name Record)");
+                response.innerHTML = "Invalid PNR number (Passenger Name Record)";
+                setTimeout(() => {
+                    response.innerHTML = "";
+                }, 3000);
+                return;
             }
 
             localStorage.setItem('newBooked', result);
