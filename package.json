@@ -25,13 +25,13 @@
     "productName": "Borno Express",
     "appId": "com.borno-express.app",
     "mac": {
-      "icon": "logo.png"
+      "icon": "logo.ico"
     },
     "win": {
-      "icon": "logo.png"
+      "icon": "logo.ico"
     },
     "linux": {
-      "icon": "logo.png"
+      "icon": "logo.ico"
     }
   }
 }

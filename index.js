@@ -149,6 +149,7 @@ app.on("ready", async () => {
     let mainWindow = new BrowserWindow({
 		width: Math.round(width * 0.85),
 		height: Math.round(height * 0.85),
+		icon: path.join(__dirname, 'logo.ico'),
 		show: false,
 		webPreferences: {
             nodeIntegration: true, // Enable Node.js integration
@@ -161,6 +162,7 @@ app.on("ready", async () => {
         protocol: 'file',
         slashes: true
     }));
+	mainWindow.setMenuBarVisibility(false);
     mainWindow.once("ready-to-show", () => { mainWindow.show() });
 
     // Event handler for mainWindowLoaded
