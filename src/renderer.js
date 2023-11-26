@@ -308,27 +308,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Check if DataTable is initialized
             if ($.fn.DataTable.isDataTable('.example')) {
-                $('.example').DataTable().destroy();
-            }
+                // $('.example').DataTable().destroy();
+                $('.example').DataTable().clear();
+                $('.example').DataTable().rows.add($(allBusesTableBody.innerHTML)).draw();
+            } else {
             
-            var table = $(".example").DataTable({
-                lengthChange: false,
-                dom: 'Bfrtip',
-                buttons: [
-                    {
-                        extend: 'pdf',
-                        title: 'BORNO EXPRESS BUS LIST'
-                    },
-                    {
-                        extend: 'excelHtml5',
-                        title: 'BORNO EXPRESS BUS LIST'
-                    },
-                ]
-            });
-
-            // Redraw the DataTable
-            table.clear();
-            table.rows.add($(allBusesTableBody.innerHTML)).draw();
+                var table = $(".example").DataTable({
+                    lengthChange: false,
+                    dom: 'Bfrtip',
+                    buttons: [
+                        {
+                            extend: 'pdf',
+                            title: 'BORNO EXPRESS BUS LIST'
+                        },
+                        {
+                            extend: 'excelHtml5',
+                            title: 'BORNO EXPRESS BUS LIST'
+                        },
+                    ]
+                });
+            }
         }
     }
 
@@ -415,6 +414,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Append row to the table body
                 allRoutesTableBody.appendChild(row);
             });
+
+            // Check if DataTable is initialized
+            if ($.fn.DataTable.isDataTable('.example')) {
+                // $('.example').DataTable().destroy();
+                $('.example').DataTable().clear();
+                $('.example').DataTable().rows.add($(allRoutesTableBody.innerHTML)).draw();
+            } else {
+            
+                var table = $(".example").DataTable({
+                    lengthChange: false,
+                    dom: 'Bfrtip',
+                    buttons: [
+                        {
+                            extend: 'pdf',
+                            title: 'BORNO EXPRESS ROUTE LIST'
+                        },
+                        {
+                            extend: 'excelHtml5',
+                            title: 'BORNO EXPRESS ROUTE LIST'
+                        },
+                    ]
+                });
+            }
         }
     }
 
@@ -532,6 +554,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Append row to the table body
                 allBookingsTableBody.appendChild(row);
             });
+
+            // Check if DataTable is initialized
+            if ($.fn.DataTable.isDataTable('.example')) {
+                // $('.example').DataTable().destroy();
+                $('.example').DataTable().clear();
+                $('.example').DataTable().rows.add($(allBookingsTableBody.innerHTML)).draw();
+            } else {
+            
+                var table = $(".example").DataTable({
+                    lengthChange: false,
+                    dom: 'Bfrtip',
+                    buttons: [
+                        {
+                            extend: 'pdf',
+                            title: 'BORNO EXPRESS BOOKING LIST'
+                        },
+                        {
+                            extend: 'excelHtml5',
+                            title: 'BORNO EXPRESS BOOKING LIST'
+                        },
+                    ]
+                });
+            }
         }
     }
 
