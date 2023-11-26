@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, screen } = require("electron"); // Include 'screen'
+const { app, BrowserWindow, ipcMain, screen, dialog } = require("electron"); // Include 'screen'
 const path = require('path');
 const url = require('url');
 const knex = require("knex");
@@ -204,19 +204,40 @@ app.on("ready", async () => {
         }
     });
 
+	// Handle showMessageBox event from renderer process
+	ipcMain.on('showMessageBox', (event, options) => {
+		dialog.showMessageBox(options);
+	});
+
     // Event handler for fetching Buses
     ipcMain.on('fetchBuses', async function (event, credentials) {
         // Fetch all buses and send them to the renderer process
 		const buses = await db.select('*').from('buses');
-		mainWindow.webContents.send('allBuses', buses);
+		event.sender.send('allBuses', buses);
 
 		// Check if the buses array is empty
 		if (buses.length === 0) {
 			// Display the "No Buses Found" section
-			mainWindow.webContents.send('displayNoBusesSection');
+			event.sender.send('displayNoBusesSection');
 		} else {
 			// Display the "Bus Status" section
-			mainWindow.webContents.send('displayBusStatusSection');
+			event.sender.send('displayBusStatusSection');
+		}
+    });
+
+	// Event handler for fetching bookings
+    ipcMain.on('fetchBooking', async function (event, credentials) {
+        // Fetch all bookings and send them to the renderer process
+		const bookings = await db.select('*').from('bookings').orderBy('id', 'desc');
+		event.sender.send('allBookings', bookings);
+
+		// Check if the bookings array is empty
+		if (bookings.length === 0) {
+			// Display the "No Bookings Found" section
+			event.sender.send('displayNoBookingsSection');
+		} else {
+			// Display the "Bookings Status" section
+			event.sender.send('displayBookingsStatusSection');
 		}
     });
 
@@ -224,23 +245,7 @@ app.on("ready", async () => {
     ipcMain.on('fetchRoutes', async function (event, credentials) {
         // Fetch all routes and send them to the renderer process
 		const routes = await db.select('*').from('routes').orderBy('route_cities', 'asc');
-		mainWindow.webContents.send('allRoutes', routes);
-    });
-	
-    // Event handler for fetching bookings
-    ipcMain.on('fetchBooking', async function (event, credentials) {
-        // Fetch all bookings and send them to the renderer process
-		const bookings = await db.select('*').from('bookings').orderBy('id', 'desc');
-		mainWindow.webContents.send('allBookings', bookings);
-
-		// Check if the bookings array is empty
-		if (bookings.length === 0) {
-			// Display the "No Bookings Found" section
-			mainWindow.webContents.send('displayNoBookingsSection');
-		} else {
-			// Display the "Bookings Status" section
-			mainWindow.webContents.send('displayBookingsStatusSection');
-		}
+		event.sender.send('allRoutes', routes);
     });
 
     // Event handler for user authentication
@@ -308,21 +313,6 @@ app.on("ready", async () => {
 				bus_seat: busData.bus_seat,
 			});
 
-			// Fetch the updated list of buses from the database
-			const updatedBuses = await db.select('*').from('buses');
-
-			// Trigger the 'allBuses' event with the updated bus data
-			mainWindow.webContents.send('allBuses', updatedBuses);
-	
-			// Check if the buses array is empty
-			if (updatedBuses.length === 0) {
-				// Display the "No Buses Found" section
-				mainWindow.webContents.send('displayNoBusesSection');
-			} else {
-				// Display the "Bus Status" section
-				mainWindow.webContents.send('displayBusStatusSection');
-			}
-
 			event.sender.send('busAdded', 'Bus added successfully');
 		} catch (error) {
 			console.error('Error adding bus:', error);
@@ -345,12 +335,6 @@ app.on("ready", async () => {
 				route_cities: routeData.route_cities,
 				route_step_cost: routeData.route_step_cost,
 			});
-
-			// Fetch the updated list of routes from the database
-			const updatedRoutes = await db.select('*').from('routes').orderBy('route_cities', 'asc');
-
-			// Trigger the 'allRoutes' event with the updated route data
-			mainWindow.webContents.send('allRoutes', updatedRoutes);
 
 			event.sender.send('routeAdded', 'Route added successfully');
 		} catch (error) {
@@ -548,19 +532,6 @@ app.on("ready", async () => {
 				.select('*')
 				.where('id', bookingId)
 				.first();
-			
-			// Fetch all bookings and send them to the renderer process
-            const bookings = await db.select('*').from('bookings').orderBy('id', 'desc');
-            mainWindow.webContents.send('allBookings', bookings);
-
-			// Check if the bookings array is empty
-            if (bookings.length === 0) {
-                // Display the "No Bookings Found" section
-                mainWindow.webContents.send('displayNoBookingsSection');
-            } else {
-                // Display the "Bookings Status" section
-                mainWindow.webContents.send('displayBookingsStatusSection');
-            }
 
 			// Optionally, you can send a success message or update UI in the renderer process
 			event.sender.send('bookingInserted', { success: true, bookingData: insertedBooking });
