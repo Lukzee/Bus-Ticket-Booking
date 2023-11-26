@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings</title>
+    <!-- Bootstrap CSS -->
+    <link href="assets/styles/bootstrap.min2.css" rel="stylesheet">
+    <!-- External JS -->
+    <script src="assets/scripts/bootstrap.min.js"></script>
+    <script src="assets/scripts/jquery-1.11.1.min.js"></script>
+    <style>
+        li{
+            list-style-type: none;
+            padding-left: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container" id="bookingDet">
+    <div class="row">
+        <div class="well col-xs-10 col-sm-10 col-md-6 col-xs-offset-1 col-sm-offset-1 col-md-offset-3">
+            <div class="row">
+                <div class="col-xs-6 col-sm-6 col-md-6">
+                    <address>
+                        <strong>B T B S</strong>
+                        <br>
+                        Borno Express, Maiduguri
+                        
+                    </address>
+                </div>
+                <div class="col-xs-6 col-sm-6 col-md-6 text-right">
+                   
+                    <p>
+                        <em><b>Booked On:</b> <br><span id="ddate"></span></em>
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="text-center">
+                    <h4><b>PNR CODE:</b> <div id="dpnr"></div></h5>
+                    <h2>Ticket Details</h2>
+                </div>
+                <table class="table table-hover table-striped">
+                    
+                    <tbody>
+                        <tr>
+                            
+                            <td class="col-md-6"><em><b>Customer Name:</b></em></h4></td>
+                           
+                            <td class="col-md-6 text-center"><span id="dcname"></span></td>
+                          
+                        </tr>
+                        <tr>
+                          
+                            <td class="col-md-6"><em><b>Contact Details:</b></em></h4></td>
+                    
+                            <td class="col-md-6 text-center"><span id="dcont"></span></td>
+                           
+                        </tr>
+
+                        <tr>
+                            
+                            <td class="col-md-6"><em><b>Route:</b></em></h4></td>
+                    
+                            <td class="col-md-6 text-center"><span id="ddest"></span></td>
+                           
+                        </tr>
+
+                        
+                        <tr>
+                           
+                            <td class="col-md-6"><em><b>Bus Number:</b></em></h4></td>
+                    
+                            <td class="col-md-6 text-center"><span id="dbnum"></span></td>
+                           
+                        </tr>
+
+                        <tr>
+                           
+                            <td class="col-md-6"><em><b>Seat Number:</b></em></h4></td>
+                    
+                            <td class="col-md-6 text-center"><span id="dsnum"></span></td>
+                           
+                        </tr>
+
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 3rem;">    
+        <button class="btn btn-primary hidden-print">Print</button>
+        <a href="indxex2.html" class="btn btn-primary hidden-print">Back</a>
+    </div>
+
+<script>
+const printBtn = document.querySelector("button");
+
+printBtn.addEventListener("click", () => window.print());
+</script>
+
+<style>
+    body {
+    margin-top: 20px;
+}
+</style>
+<script src="renderer.js"></script>
+</body>
+</html>

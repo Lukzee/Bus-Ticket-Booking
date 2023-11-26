@@ -211,7 +211,7 @@ table button{
 .editRouteForm .sugg{
 }
 
-.sugg li{
+.sugg li,.sugg .suggestion-item{
     border: solid #b0b0b0;
     border-width: 0 2px 2px 2px;
     border-radius: 5px;
@@ -219,10 +219,10 @@ table button{
     padding: 0.35rem 0.8rem;
 }
 
-.sugg li:first-child{
+.sugg li:first-child, .sugg .suggestion-item:first-child{
     border-top-width: 2px;
 }
-.sugg li:hover{
+.sugg li:hover, .sugg .suggestion-item:hover{
     cursor: pointer;
     background-color: #b0b0b0;
 }

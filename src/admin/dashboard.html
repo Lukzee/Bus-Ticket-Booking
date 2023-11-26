@@ -22,7 +22,7 @@
             <div>
                 <img class="adminDp" src="../assets/img/userav-min.png" height="125px" alt="Admin Profile Pic">
                 <p>
-                    Tenn Whiterose
+                    <span class="cur_adm"></span>
                 </p>
                 <p>System Administrator</p>
             </div>
@@ -67,7 +67,7 @@
                 <ul>
                     <li class="welcome-item">Welcome, 
                         <span id="USER">
-                            Tenn Whiterose
+                            <span class="cur_adm"></span>
                         </span>
                     </li>
                     <li class="welcome-item">
@@ -90,7 +90,7 @@
                         </div>
                         <div class="info-content">
                             <p>Today Bookings</p>
-                            <p class="num" data-target="15">
+                            <p id="today_bookings" class="num">
                                 999
                             </p>
                         </div>
@@ -105,7 +105,7 @@
                         </div>
                         <div class="info-content">
                             <p>Total Bookings</p>
-                            <p class="num" data-target="45">
+                            <p id="total_bookings" class="num">
                                 999
                             </p>
                         </div>
@@ -120,9 +120,9 @@
                         </div>
                         <div class="info-content">
                             <p>Today Earnings</p>
-                            <p class="num" data-target="5666">
+                            <p>NGN <span id="today_earnings" class="num">
                                 999
-                            </p>
+                            </span></p>
                         </div>
                         <a href="#">View More <i class="fa fa-arrow-right"></i></a>
                     </div>
@@ -135,9 +135,9 @@
                         </div>
                         <div class="info-content">
                             <p>Total Earnings</p>
-                            <p class="num" data-target="45666">
+                            <p>NGN <span id="total_earnings" class="num">
                                 999
-                            </p>
+                            </span></p>
                         </div>
                         <a href="#">View More <i class="fa fa-arrow-right"></i></a>
                     </div>
@@ -153,7 +153,7 @@
                         </div>
                         <div class="info-content">
                             <p>Total Buses</p>
-                            <p class="num" data-target="11">
+                            <p id="total_bus" class="num">
                                 999
                             </p>
                         </div>
@@ -169,14 +169,14 @@
                         </div>
                         <div class="info-content">
                             <p>Total Routes</p>
-                            <p class="num" data-target="36">
+                            <p id="total_route" class="num">
                                 999
                             </p>
                         </div>
                         <a href="./route.html">View More <i class="fa fa-arrow-right"></i></a>
                     </div>
 
-                    <div id="Seat" class="info-box status-item">
+                    <!-- <div id="Seat" class="info-box status-item">
                         <div class="heading">
                             <h5>Seats</h5>
                             <div class="info">
@@ -185,12 +185,12 @@
                         </div>
                         <div class="info-content">
                             <p>Total Seats</p>
-                            <p class="num" data-target="25">
+                            <p class="num">
                                 999
                             </p>
                         </div>
                         <a href="./seat.html">View More <i class="fa fa-arrow-right"></i></a>
-                    </div>
+                    </div> -->
 
                     <div id="Admin" class="info-box user-item">
                         <div class="heading">
@@ -201,7 +201,7 @@
                         </div>
                         <div class="info-content">
                             <p>Total Admins</p>
-                            <p class="num" data-target="6">
+                            <p id="total_admins" class="num">
                                 999
                             </p>
                         </div>
@@ -209,26 +209,17 @@
                     </div>
                 </div>
                 <h4>Other Admin</h4>
-                <div id="admin">
-                    <div class="info-box admin-item">
-                        <img src="../assets/img/user-profile-min.png" height="100px" alt="Profile Pic">
-                        <h4>otherusername</h4>
-                        <p class="bio">Other Admin</p>
-                    </div>
-                    <div class="info-box admin-item">
-                        <img src="../assets/img/user-profile-min.png" height="100px" alt="Profile Pic">
-                        <h4>otherusername</h4>
-                        <p class="bio">Other Admin</p>
-                    </div>
-                </div>
+                <div id="admin"></div>
             </section>
                 <footer>
                     <p>
-                        <i class="fa fa-copyright"></i> 2023 - Bus Ticket Booking System | Made with &#10084;&#65039; by <a href="https://lukzee.github.io/lukzeetech">SoftBrein</a>
+                        <i class="fa fa-copyright"></i> 2023 - Bus Ticket Booking System | Made with &#10084;&#65039; by <a href="#">SoftBrein</a>
                         </p>
                 </footer>
         </div>
     </main>
+    <script src="../assets/scripts/jquery-1.11.1.min.js"></script>
+    <script src="../renderer.js"></script>
     <script src="../assets/scripts/admin_dashboard.js"></script>
 </body>
 </html>

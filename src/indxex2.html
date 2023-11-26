@@ -64,21 +64,21 @@
             <figure>
                 <img src="assets/img/route.svg" alt="Bus Route Icon" width="100px" height="100px">
                 <figcaption>
-                    <span class="num counter" data-target="36">999</span>
+                    <span id="total_route" class="num counter">999</span>
                     <span class="icon-name">routes</span>
                 </figcaption>
             </figure>
             <figure>
                 <img src="assets/img/bus.svg" alt="Bus Icon" width="100px" height="100px">
                 <figcaption>
-                    <span class="num counter" data-target="30">999</span>
+                    <span id="total_bus" class="num counter">999</span>
                     <span class="icon-name">bus</span>
                 </figcaption>
             </figure>
             <figure>
                 <img src="assets/img/customer.svg" alt="Happy Customer Icon" width="100px" height="100px">
                 <figcaption>
-                    <span class="num counter" data-target="78">999</span>
+                    <span id="total_bookings" class="num counter">999</span>
                     <span class="icon-name">happy customers</span>
                 </figcaption>
             </figure>
@@ -93,54 +93,45 @@
         <section id="pnr-enquiry">
             <div id="pnr-form">
                 <h2>PNR ENQUIRY</h2>
-                <form action="" method="POST">
+                <form>
                     <div>
                         <input type="text" name="pnr" id="pnr" placeholder="Enter PNR">
                     </div>
-                    <button type="submit" name="pnr-search">Submit</button>
+                    <button type="button" onclick="pnrSearch()">Submit</button>
                 </form>
             </div>
         </section>
         
         <footer>
         <p>
-                        <i class="fa fa-copyright"></i> 2023 - Bus Ticket Booking System | Made with &#10084;&#65039; by <a href="https://lukzee.github.io/lukzeetech">SoftBrein</a>
+                        <i class="fa fa-copyright"></i> 2023 - Bus Ticket Booking System | Made with &#10084;&#65039; by <a href="#">SoftBrein</a>
                         </p>
         </footer>
     </div>
     
-    <!-- Delete Booking Modal -->
-    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel"><i class="fa fa-exclamation-circle"></i></h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-            <h2 class="text-center pb-4">
-                    Are you sure?
-            </h2>
-            <p>
-                Do you really want to delete your booking? <strong>This process cannot be undone.</strong>
-            </p>
-            <!-- Needed to pass pnr -->
-            <form action="" id="delete-form"  method="POST">
-                    <input id="delete-id" type="hidden" name="id">
-                    <input id="delete-booked-seat" type="hidden" name="booked_seat">
-                    <input id="delete-booked-bus" type="hidden" name="bus">
-            </form>
-      </div>
-      <div class="modal-footer">
-        <button type="submit" form="delete-form" class="btn btn-primary btn-danger" name="deleteBtn">Delete</button>
-      </div>
-    </div>
-  </div>
-</div>
      <!-- Option 1: Bootstrap Bundle with Popper -->
      <script src="assets/scripts/bootstrap.bundle.min.js"></script>
     <!-- External JS -->
-    <script src="assets/scripts/main.js"></script>
     <script src="renderer.js"></script>
+    <script src="assets/scripts/main.js"></script>
+    <script>
+        localStorage.removeItem('d_amin');
+
+        function pnrSearch() {
+            let inputString = document.getElementById('pnr').value;
+            let parts = inputString.split('-'),
+            result;
+
+            if (parts.length === 2) {
+                result = parts[1];
+                console.log(result);
+            } else {
+                alert("Invalid PNR number (Passenger Name Record)");
+            }
+
+            localStorage.setItem('newBooked', result);
+            window.location = '_download.html';
+        }
+    </script>
 </body>
 </html>

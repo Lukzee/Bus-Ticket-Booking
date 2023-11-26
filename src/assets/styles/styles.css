@@ -26,7 +26,7 @@ body, html{
     overflow: auto;
 }
 
-.sugg li{
+.sugg li, .sugg .suggestion-item{
     list-style-type: none;
     padding: 0;
     text-align: left;
@@ -38,7 +38,7 @@ body, html{
     border-radius: 5px;
 }
 
-.sugg li:hover{
+.sugg li:hover, .sugg .suggestion-item:hover{
     background-color: #efefef;
     cursor: pointer;
 }

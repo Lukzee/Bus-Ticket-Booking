@@ -83,7 +83,7 @@ db.schema.hasTable('routes').then((routesTableExists) => {
 					// Insert records for cities from all the 36 states in Nigeria excluding Borno with a dummy cost
 					const cities = [
 						'Lagos', 'Abuja', 'Port Harcourt', 'Ibadan', 'Kano', 'Kaduna', 'Enugu',
-						'Calabar', 'Owerri', 'Abeokuta', 'Jos', 'Uyo', 'Maiduguri', 'Sokoto',
+						'Calabar', 'Owerri', 'Abeokuta', 'Jos', 'Uyo', 'Sokoto',
 						'Benin City', 'Aba', 'Warri', 'Akure', 'Bauchi', 'Makurdi', 'Oshogbo',
 						'Katsina', 'Ado Ekiti', 'Ilorin', 'Minna', 'Gombe', 'Onitsha', 'Awka',
 						'Abakaliki', 'Yenagoa', 'Yola', 'Jalingo', 'Lafia', 'Lokoja'
@@ -112,6 +112,33 @@ db.schema.hasTable('routes').then((routesTableExists) => {
 	}
 }).catch((err) => {
     console.error('Error checking if routes table exists:', err);
+});
+
+// Check if the 'bookings' table exists
+db.schema.hasTable('bookings').then((bookingsTableExists) => {
+	if (!bookingsTableExists) {
+		// Create 'bookings' table
+		db.schema.createTable('bookings', (table) => {
+			table.increments('id').primary();
+			table.string('customer_name', 255).notNullable();
+			table.string('customer_number', 15).notNullable();
+			table.string('customer_address', 255).notNullable();
+			table.string('nok_name', 255).notNullable();
+			table.string('nok_number', 15).notNullable();
+			table.string('nok_address', 255).notNullable();
+			table.string('destination', 100).notNullable();
+			table.string('bus_no', 50).notNullable();
+			table.integer('seat_no').notNullable();
+			table.integer('trans_fee').notNullable();
+			table.datetime('booking_maked').defaultTo(db.fn.now()).notNullable();
+		}).then(() => {
+			console.log('Bookings table created');
+		}).catch((err) => {
+			console.error('Error creating Bookings table:', err);
+		});
+	}
+}).catch((err) => {
+    console.error('Error checking if bookings table exists:', err);
 });
 
 
@@ -156,7 +183,20 @@ app.on("ready", async () => {
                 mainWindow.webContents.send('displayBusStatusSection');
             }
 
-			// Fetch all buses and send them to the renderer process
+            // Fetch all bookings and send them to the renderer process
+            const bookings = await db.select('*').from('bookings').orderBy('id', 'desc');
+            mainWindow.webContents.send('allBookings', bookings);
+
+			// Check if the bookings array is empty
+            if (bookings.length === 0) {
+                // Display the "No Bookings Found" section
+                mainWindow.webContents.send('displayNoBookingsSection');
+            } else {
+                // Display the "Bookings Status" section
+                mainWindow.webContents.send('displayBookingsStatusSection');
+            }
+
+			// Fetch all routes and send them to the renderer process
             const routes = await db.select('*').from('routes').orderBy('route_cities', 'asc');
             mainWindow.webContents.send('allRoutes', routes);
         } catch (error) {
@@ -164,10 +204,50 @@ app.on("ready", async () => {
         }
     });
 
+    // Event handler for fetching Buses
+    ipcMain.on('fetchBuses', async function (event, credentials) {
+        // Fetch all buses and send them to the renderer process
+		const buses = await db.select('*').from('buses');
+		mainWindow.webContents.send('allBuses', buses);
+
+		// Check if the buses array is empty
+		if (buses.length === 0) {
+			// Display the "No Buses Found" section
+			mainWindow.webContents.send('displayNoBusesSection');
+		} else {
+			// Display the "Bus Status" section
+			mainWindow.webContents.send('displayBusStatusSection');
+		}
+    });
+
+    // Event handler for fetching Routes
+    ipcMain.on('fetchRoutes', async function (event, credentials) {
+        // Fetch all routes and send them to the renderer process
+		const routes = await db.select('*').from('routes').orderBy('route_cities', 'asc');
+		mainWindow.webContents.send('allRoutes', routes);
+    });
+	
+    // Event handler for fetching bookings
+    ipcMain.on('fetchBooking', async function (event, credentials) {
+        // Fetch all bookings and send them to the renderer process
+		const bookings = await db.select('*').from('bookings').orderBy('id', 'desc');
+		mainWindow.webContents.send('allBookings', bookings);
+
+		// Check if the bookings array is empty
+		if (bookings.length === 0) {
+			// Display the "No Bookings Found" section
+			mainWindow.webContents.send('displayNoBookingsSection');
+		} else {
+			// Display the "Bookings Status" section
+			mainWindow.webContents.send('displayBookingsStatusSection');
+		}
+    });
+
     // Event handler for user authentication
     ipcMain.on('authenticateUser', async function (event, credentials) {
         try {
             const user = await db('users')
+				.select('user_fullname')
                 .where({
                     user_name: credentials.user_name,
                     user_password: credentials.user_password,
@@ -176,8 +256,8 @@ app.on("ready", async () => {
 
             if (user) {
                 // Authentication successful
-				event.sender.send('authenticationResult', true);
-				
+				event.sender.send('authenticationSuccess', user);
+
 				// Load the admin dashboard page
 				mainWindow.loadURL(url.format({
 					pathname: path.join(__dirname, 'src/admin/dashboard.html'),
@@ -334,7 +414,7 @@ app.on("ready", async () => {
         }
     });
 
-	// Event handler for updating bus
+	// Event handler for updating routes
     ipcMain.on('updateRoute', async function (event, routeData) {
         try {
 			await db('routes')
@@ -349,6 +429,26 @@ app.on("ready", async () => {
             console.error('Error during routes update:', error);
             event.sender.send(
                 'updateRouteResult',
+                'An error occurred during routes update. Please check the application logs.'
+            );
+        }
+    });
+
+	// Event handler for updating booking
+    ipcMain.on('updateBooking', async function (event, routeData) {
+        try {
+			await db('bookings')
+				.where('id', routeData.bookid)
+				.update({
+					customer_name: routeData.bookcname,
+					customer_number: routeData.bookcphone,
+				});
+
+			event.sender.send('updateBookingsResult', true);
+        } catch (error) {
+            console.error('Error during routes update:', error);
+            event.sender.send(
+                'updateBookingsResult',
                 'An error occurred during routes update. Please check the application logs.'
             );
         }
@@ -372,6 +472,218 @@ app.on("ready", async () => {
 				'deleteBusResult',
 				'An error occurred during bus deletion. Please check the application logs.'
 			);
+		}
+	});
+	
+	// Event handler for deleting booking
+	ipcMain.on('deleteBooking', async function (event, bookingIdToDelete) {
+		try {
+			// Check if the booking ID exists before attempting to delete
+			const bookingExists = await db('bookings').where('id', bookingIdToDelete).first();
+
+			if (bookingExists) {
+				await db('bookings').where('id', bookingIdToDelete).del();
+				event.sender.send('deleteBookingResult', true);
+			} else {
+				event.sender.send('deleteBookingResult', false, 'Booking ID not found.');
+			}
+		} catch (error) {
+			console.error('Error during booking deletion:', error);
+			event.sender.send(
+				'deleteBookingResult',
+				'An error occurred during booking deletion. Please check the application logs.'
+			);
+		}
+	});
+
+	// Handle the 'searchRoutes' event from the renderer process
+	ipcMain.on('searchRoutes', async (event, userInput) => {
+		try {
+			// Perform a case-insensitive search in the 'routes' table based on the 'route_cities' column
+			const suggestions = await db('routes')
+				.select('id', 'route_cities', 'route_step_cost')
+				.where('route_cities', 'like', `%${userInput}%`)
+				.limit(5); // Limit the number of suggestions
+
+			// Send the suggestions back to the renderer process
+			event.sender.send('routeSuggestions', suggestions);
+		} catch (error) {
+			console.error('Error searching for routes:', error);
+			// Handle the error and send an empty array or an error message back to the renderer process
+			event.sender.send('routeSuggestions', []);
+		}
+	});
+
+	// Handle the 'searchBuses' event from the renderer process
+	ipcMain.on('searchBuses', async (event, userInput) => {
+		try {
+			// Perform a case-insensitive search in the 'buses' table based on the 'bus_no' column
+			const suggestions = await db('buses')
+				.select('id', 'bus_no', 'bus_seat')
+				.where('bus_no', 'like', `%${userInput}%`)
+				.limit(5); // Limit the number of suggestions
+
+			// Send the suggestions back to the renderer process
+			event.sender.send('busSuggestions', suggestions);
+		} catch (error) {
+			console.error('Error searching for buses:', error);
+			// Handle the error and send an empty array or an error message back to the renderer process
+			event.sender.send('busSuggestions', []);
+		}
+	});
+
+	// Event listener for inserting booking record
+	ipcMain.on('insertBooking', async (event, bookingData) => {
+		try {
+			// Insert booking record into the 'bookings' table
+			const [bookingId] = await db('bookings').insert({
+				...bookingData,
+				booking_maked: db.fn.now(),
+			});
+
+			console.log('Booking record inserted successfully with ID:', bookingId);
+
+			// Retrieve the inserted booking record including the booking_maked field
+			const insertedBooking = await db('bookings')
+				.select('*')
+				.where('id', bookingId)
+				.first();
+			
+			// Fetch all bookings and send them to the renderer process
+            const bookings = await db.select('*').from('bookings').orderBy('id', 'desc');
+            mainWindow.webContents.send('allBookings', bookings);
+
+			// Check if the bookings array is empty
+            if (bookings.length === 0) {
+                // Display the "No Bookings Found" section
+                mainWindow.webContents.send('displayNoBookingsSection');
+            } else {
+                // Display the "Bookings Status" section
+                mainWindow.webContents.send('displayBookingsStatusSection');
+            }
+
+			// Optionally, you can send a success message or update UI in the renderer process
+			event.sender.send('bookingInserted', { success: true, bookingData: insertedBooking });
+		} catch (error) {
+			console.error('Error inserting booking record:', error);
+
+			// Optionally, you can send an error message or update UI in the renderer process
+			event.sender.send('bookingInserted', { success: false, error: error.message });
+		}
+	});
+
+	// fetch booked seats
+	ipcMain.on('fetchBookedSeats', async (event, { busNo, busDest }) => {
+		try {
+			const currentDate = new Date();
+			// Calculate a date 90 minutes ago
+			const ninetyMinutesAgo = new Date(currentDate.getTime() - 90 * 60 * 1000);
+	
+			// Fetch booked seats for the selected bus on the current day
+			const bookedSeats = await db('bookings')
+				.distinct('seat_no')
+				.where({
+					bus_no: busNo,
+					destination: busDest,
+				})
+				.andWhere('booking_maked', '>', ninetyMinutesAgo.toISOString().slice(0, 19).replace('T', ' '));
+	
+			// Send the booked seats back to the renderer process
+			event.sender.send('bookedSeats', bookedSeats);
+		} catch (error) {
+			console.error('Error fetching booked seats:', error);
+			// Handle the error and send an empty array or an error message back to the renderer process
+			event.sender.send('bookedSeats', []);
+		}
+	});
+
+	// Fetch booked records
+	ipcMain.on('fetchBookedRecords', async (event, { busNo, bdatetime }) => {
+		try {
+			// Fetch booked seats for the selected bus on the current day
+			const bookedRecords = await db('bookings')
+				.select('*')
+				.where('bus_no', busNo)
+				.andWhere('booking_maked', 'like', `${bdatetime}%`);
+
+			// Send the booked records back to the renderer process
+			event.sender.send('bookedRecords', bookedRecords);
+		} catch (error) {
+			console.error('Error fetching booked records:', error);
+			// Handle the error and send an empty array or an error message back to the renderer process
+			event.sender.send('bookedRecords', []);
+		}
+	});
+
+	// Event listener for fetching booking details
+	ipcMain.on('fetchBookingDetails', async (event, { bookingId }) => {
+		try {
+			// Fetch the booking details from the 'bookings' table based on the provided bookingId
+			const bookingDetails = await db('bookings')
+				.select('*')
+				.where('id', bookingId)
+				.first();
+
+			// Send the booking details back to the renderer process
+			event.sender.send('bookingDetails', bookingDetails);
+		} catch (error) {
+			console.error('Error fetching booking details:', error);
+			// Handle the error and send an empty object or an error message back to the renderer process
+			event.sender.send('bookingDetails', {});
+		}
+	});
+
+	ipcMain.on('fetchDashboardData', async (event) => {
+		try {
+			const currentDate = new Date();
+			const todayStart = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate(), 0, 0, 0, 0);
+			const todayEnd = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + 1, 0, 0, 0, 0);
+	
+			// Fetch counts and totals from the database
+			const todayBookings = await db('bookings')
+				.count('id as count')
+				.whereBetween('booking_maked', [todayStart.toISOString(), todayEnd.toISOString()])
+				.first();
+	
+			const totalBookings = await db('bookings')
+				.count('id as count')
+				.first();
+	
+			const todayEarnings = await db('bookings')
+				.sum('trans_fee as total')
+				.whereBetween('booking_maked', [todayStart.toISOString(), todayEnd.toISOString()])
+				.first();
+	
+			const totalEarnings = await db('bookings')
+				.sum('trans_fee as total')
+				.first();
+	
+			const totalBuses = await db('buses')
+				.count('id as count')
+				.first();
+	
+			const totalRoutes = await db('routes')
+				.count('id as count')
+				.first();
+	
+			const totalAdmins = await db('users')
+				.count('user_id as count')
+				.first();
+	
+			// Send the data to the renderer process
+			event.sender.send('dashboardData', {
+				todayBookings: todayBookings.count,
+				totalBookings: totalBookings.count,
+				todayEarnings: todayEarnings.total || 0,
+				totalEarnings: totalEarnings.total || 0,
+				totalBuses: totalBuses.count,
+				totalRoutes: totalRoutes.count,
+				totalAdmins: totalAdmins.count,
+			});
+		} catch (error) {
+			console.error('Error fetching dashboard data:', error);
+			// Handle the error and send an empty object or an error message back to the renderer process
+			event.sender.send('dashboardData', {});
 		}
 	});
 });
