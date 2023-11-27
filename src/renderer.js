@@ -336,8 +336,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const noBusesSection = document.getElementById('noCustomers');
         const busStatusSection = document.getElementById('bus');
 
-        noBusesSection.style.display = 'block';
-        busStatusSection.style.display = 'none';
+        if (noBusesSection) {
+            noBusesSection.style.display = 'block';
+            busStatusSection.style.display = 'none';
+        }
     });
 
     // Event listener for displaying "Bus Status" section
@@ -585,8 +587,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const noBookingsSection = document.getElementById('noCustomers');
         const bookingsStatusSection = document.getElementById('booking');
 
-        noBookingsSection.style.display = 'block';
-        bookingsStatusSection.style.display = 'none';
+        if (noBookingsSection) {
+            noBookingsSection.style.display = 'block';
+            bookingsStatusSection.style.display = 'none';
+        }
     });
 
     // Event listener for displaying "Bookings Status" section

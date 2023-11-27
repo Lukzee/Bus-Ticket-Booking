@@ -5,7 +5,9 @@ const knex = require("knex");
 const fs = require('fs');
 
 // Specify the path to the database file
-const dbPath = path.join(__dirname, 'database.sqlite');
+// const dbPath = path.join(__dirname, 'database.sqlite');
+const dbPath = path.join(app.getPath('userData'), 'database.sqlite');
+console.log('Database path:', dbPath);
 
 // create database and perform necessary setup
 const db = knex({

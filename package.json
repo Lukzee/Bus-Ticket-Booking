@@ -7,11 +7,15 @@
   "scripts": {
     "start": "electron .",
     "pack": "electron-builder --dir",
-    "dist": "electron-builder"
+    "dist": "electron-builder",
+    "dist-win": "electron-builder --win"
   },
   "keywords": [],
-  "author": "",
+  "author": "SoftBrein",
   "license": "ISC",
+  "engines": {
+    "electron": "^27.0.4"
+  },
   "devDependencies": {
     "electron": "^27.0.4",
     "electron-builder": "^24.9.1",
@@ -24,6 +28,15 @@
   "build": {
     "productName": "Borno Express",
     "appId": "com.borno-express.app",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "index.js",
+      "logo.ico",
+      "package.json"
+    ],
     "mac": {
       "icon": "logo.ico"
     },
@@ -33,5 +46,5 @@
     "linux": {
       "icon": "logo.ico"
     }
-  }
+  }  
 }
