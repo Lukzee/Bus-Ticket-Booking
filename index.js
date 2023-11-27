@@ -156,6 +156,7 @@ app.on("ready", async () => {
 		webPreferences: {
             nodeIntegration: true, // Enable Node.js integration
             contextIsolation: false, // Disable context isolation
+			devTools: false,
         },
 	});
 
